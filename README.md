@@ -1,12 +1,12 @@
 # Pyramid Search with FAISS
 
 ## Overview
-Pyramid Search is a **hierarchical, partitioned similarity search framework** that enhances **FAISS-based Approximate Nearest Neighbor (ANN) search** by:
-- Constructing a **Meta-HNSW Graph** to **route queries efficiently**.
-- **Partitioning the dataset** into sub-indexes for **faster local searches**.
-- Utilizing **FAISS’s HNSW (Hierarchical Navigable Small World) graphs** for **optimized local queries**.
+Pyramid Search is a hierarchical, partitioned similarity search framework that enhances FAISS-based Approximate Nearest Neighbor (ANN) search by:
+- Constructing a Meta-HNSW Graph to route queries efficiently.
+- Partitioning the dataset into sub-indexes for faster local searches.
+- Utilizing FAISS’s HNSW (Hierarchical Navigable Small World) graphs for optimized local queries.
 
-This approach balances **speed, scalability, and accuracy** for large-scale nearest neighbor searches.
+This approach balances speed, scalability, and accuracy for large-scale nearest neighbor searches.
 
 ---
 
