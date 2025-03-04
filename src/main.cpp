@@ -1,53 +1,11 @@
-// #include <faiss/IndexFlat.h>
-// #include <iostream>
-// #include <vector>
-// #include <cstdlib>
-
-// int main() {
-//     int d = 128;   // Dimension of vectors
-//     int nb = 1000; // Database size
-//     int nq = 5;    // Number of queries
-
-//  
-//     faiss::IndexFlatL2 index(d);
-
-//     
-//     std::vector<float> xb(d * nb);
-//     for (int i = 0; i < d * nb; i++) xb[i] = static_cast<float>(rand()) / RAND_MAX;
-
-//     
-//     index.add(nb, xb.data());
-//     std::cout << "Added " << nb << " vectors to the index." << std::endl;
-
-//    
-//     std::vector<float> xq(d * nq);
-//     for (int i = 0; i < d * nq; i++) xq[i] = static_cast<float>(rand()) / RAND_MAX;
-
-//    
-//     int k = 4; 
-//     std::vector<faiss::idx_t> indices(nq * k);
-//     std::vector<float> distances(nq * k);
-
-//     index.search(nq, xq.data(), k, distances.data(), indices.data());
-
-//     
-//     std::cout << "\nResults for the first quaery:" << std::endl;
-//     for (int i = 0; i < k; i++) {
-//         std::cout << "Nearest neighbor " << i+1 << ": Index " << indices[i] 
-//                   << ", Distance " << distances[i] << std::endl;
-//     }
-
-//     return 0;
-// }
-
 #include <faiss/IndexFlat.h>
 #include <faiss/Index.h>  
-#include <faiss/IndexHNSW.h>
 #include <iostream>
-#include <fstream>  
+#include <fstream>
 #include <vector>
+#include <unordered_set>
 
-
+// Function to read .fvecs file (base/query vectors)
 std::vector<float> read_fvecs(const std::string& filename, int& num_vectors, int& dim) {
     std::ifstream file(filename, std::ios::binary);
     if (!file) {
@@ -55,45 +13,107 @@ std::vector<float> read_fvecs(const std::string& filename, int& num_vectors, int
         exit(1);
     }
 
-    file.read(reinterpret_cast<char*>(&dim), sizeof(int));
+    file.read(reinterpret_cast<char*>(&dim), sizeof(int)); // Read dimension
 
     file.seekg(0, std::ios::end);
     size_t file_size = file.tellg();
-    num_vectors = file_size / ((1 + dim) * sizeof(float));
+    num_vectors = file_size / ((1 + dim) * sizeof(float)); // Calculate number of vectors
 
     std::vector<float> data(num_vectors * dim);
     file.seekg(0, std::ios::beg);
+    
     for (int i = 0; i < num_vectors; i++) {
         int d;
-        file.read(reinterpret_cast<char*>(&d), sizeof(int));  
-        file.read(reinterpret_cast<char*>(&data[i * dim]), dim * sizeof(float));
+        file.read(reinterpret_cast<char*>(&d), sizeof(int)); // Read dimension (should match)
+        if (d != dim) {
+            std::cerr << "Dimension mismatch in " << filename << std::endl;
+            exit(1);
+        }
+        file.read(reinterpret_cast<char*>(&data[i * dim]), dim * sizeof(float)); // Read vector data
     }
 
     file.close();
     return data;
 }
 
+// Function to read .ivecs file (ground truth neighbors)
+std::vector<std::vector<int>> read_ivecs(const std::string& filename, int num_queries, int k) {
+    std::ifstream file(filename, std::ios::binary);
+    if (!file) {
+        std::cerr << "Error opening ground truth file: " << filename << std::endl;
+        exit(1);
+    }
+
+    std::vector<std::vector<int>> ground_truth(num_queries);
+
+    for (int i = 0; i < num_queries; i++) {
+        int d;
+        file.read(reinterpret_cast<char*>(&d), sizeof(int)); // Read the number of neighbors stored
+
+        if (i == 0) {
+            std::cout << "Ground truth file contains k = " << d << " neighbors per query" << std::endl;
+        }
+
+        if (d < k) {
+            std::cerr << "Error: Ground truth file contains only " << d << " neighbors, but we need " << k << std::endl;
+            exit(1);
+        }
+
+        ground_truth[i].resize(d);
+        file.read(reinterpret_cast<char*>(ground_truth[i].data()), d * sizeof(int));
+    }
+
+    file.close();
+    return ground_truth;
+}
+
+// Function to compute recall@k (accuracy comparison between FAISS & ground truth)
+float compute_recall(const std::vector<faiss::idx_t>& faiss_indices,
+                     const std::vector<std::vector<int>>& ground_truth,
+                     int num_queries, int k) {
+    int correct = 0;
+    
+    for (int i = 0; i < num_queries; i++) {
+        std::unordered_set<int> true_neighbors(ground_truth[i].begin(), ground_truth[i].end());
+
+        for (int j = 0; j < k; j++) {
+            if (true_neighbors.find(faiss_indices[i * k + j]) != true_neighbors.end()) {
+                correct++;
+            }
+        }
+    }
+
+    return static_cast<float>(correct) / (num_queries * k);
+}
+
 int main() {
     int num_base, num_queries, dim;
+    int k = 5; // Number of nearest neighbors to find
 
+    // Load dataset
     std::vector<float> base_vectors = read_fvecs("data/siftsmall_base.fvecs", num_base, dim);
     std::cout << "Loaded " << num_base << " base vectors with dimension " << dim << std::endl;
 
     std::vector<float> query_vectors = read_fvecs("data/siftsmall_query.fvecs", num_queries, dim);
     std::cout << "Loaded " << num_queries << " query vectors" << std::endl;
 
+    std::vector<std::vector<int>> ground_truth = read_ivecs("data/siftsmall_groundtruth.ivecs", num_queries, k);
+    std::cout << "Loaded ground truth for " << num_queries << " queries" << std::endl;
+
+    // Create FAISS Index
     faiss::IndexFlatL2 index(dim);
     index.add(num_base, base_vectors.data());
     std::cout << "Indexed " << index.ntotal << " vectors\n";
 
-    int k = 5; 
+    // Perform k-NN search with FAISS
     std::vector<faiss::idx_t> indices(num_queries * k);
     std::vector<float> distances(num_queries * k);
 
     index.search(num_queries, query_vectors.data(), k, distances.data(), indices.data());
 
-    std::cout << "\nQuery Results:\n";
-    for (int i = 0; i < num_queries; i++) {
+    // Display FAISS query results
+    std::cout << "\nQuery Results (Top-" << k << " neighbors for first 5 queries):\n";
+    for (int i = 0; i < std::min(5, num_queries); i++) {
         std::cout << "Query " << i << ": ";
         for (int j = 0; j < k; j++) {
             std::cout << "(" << indices[i * k + j] << ", " << distances[i * k + j] << ") ";
@@ -101,5 +121,10 @@ int main() {
         std::cout << std::endl;
     }
 
+    // Compute recall@k
+    float recall = compute_recall(indices, ground_truth, num_queries, k);
+    std::cout << "\nRecall@" << k << " = " << recall * 100 << "%" << std::endl;
+
     return 0;
 }
+
