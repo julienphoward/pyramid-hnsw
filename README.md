@@ -31,3 +31,10 @@ This approach balances speed, scalability, and accuracy for large-scale nearest 
 - Query first searches the Meta-HNSW.
 - Top-2 partitions are selected for localized k-NN search.
 - The best matches are aggregated and returned.
+
+#To run current main.cpp from home directory
+rm -rf build/
+cmake -B build -G "Unix Makefiles"
+make -C build -j$(nproc)
+./build/pyramid_search
+
