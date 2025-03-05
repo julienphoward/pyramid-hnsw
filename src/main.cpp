@@ -89,7 +89,7 @@ float compute_recall(const std::vector<faiss::idx_t>& faiss_indices,
 
 int main() {
     int num_base, num_queries, dim;
-    int k = 5; // Number of nearest neighbors to find
+    int k = 100; // Number of nearest neighbors to find
 
     // Load dataset
     std::vector<float> base_vectors = read_fvecs("data/siftsmall_base.fvecs", num_base, dim);
