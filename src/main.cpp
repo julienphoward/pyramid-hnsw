@@ -1,3 +1,4 @@
+#include <faiss/IndexHNSW.h>
 #include <faiss/IndexFlat.h>
 #include <faiss/Index.h>  
 #include <iostream>
@@ -101,7 +102,7 @@ int main() {
     std::cout << "Loaded ground truth for " << num_queries << " queries" << std::endl;
 
     // Create FAISS Index
-    faiss::IndexFlatL2 index(dim);
+    faiss::IndexHNSWFlat index(dim, 32);
     index.add(num_base, base_vectors.data());
     std::cout << "Indexed " << index.ntotal << " vectors\n";
 
