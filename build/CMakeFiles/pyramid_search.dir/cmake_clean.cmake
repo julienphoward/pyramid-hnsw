@@ -1,9 +1,7 @@
 file(REMOVE_RECURSE
-  "CMakeFiles/pyramid_search.dir/src/main.cpp.obj"
-  "CMakeFiles/pyramid_search.dir/src/main.cpp.obj.d"
-  "libpyramid_search.dll.a"
-  "pyramid_search.exe"
-  "pyramid_search.exe.manifest"
+  "CMakeFiles/pyramid_search.dir/src/main.cpp.o"
+  "CMakeFiles/pyramid_search.dir/src/main.cpp.o.d"
+  "pyramid_search"
   "pyramid_search.pdb"
 )
 

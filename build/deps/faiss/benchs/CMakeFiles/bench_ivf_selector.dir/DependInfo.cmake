@@ -8,15 +8,12 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
-  "C:/Apps/Ccode/faissq/PyramidHNSW/deps/faiss/benchs/bench_ivf_selector.cpp" "deps/faiss/benchs/CMakeFiles/bench_ivf_selector.dir/bench_ivf_selector.cpp.obj" "gcc" "deps/faiss/benchs/CMakeFiles/bench_ivf_selector.dir/bench_ivf_selector.cpp.obj.d"
+  "/home/julien/pyramid/PyramidHNSW/deps/faiss/benchs/bench_ivf_selector.cpp" "deps/faiss/benchs/CMakeFiles/bench_ivf_selector.dir/bench_ivf_selector.cpp.o" "gcc" "deps/faiss/benchs/CMakeFiles/bench_ivf_selector.dir/bench_ivf_selector.cpp.o.d"
   )
 
-# Targets to which this target links which contain Fortran sources.
-set(CMAKE_Fortran_TARGET_LINKED_INFO_FILES
-  )
-
-# Targets to which this target links which contain Fortran sources.
-set(CMAKE_Fortran_TARGET_FORWARD_LINKED_INFO_FILES
+# Targets to which this target links.
+set(CMAKE_TARGET_LINKED_INFO_FILES
+  "/home/julien/pyramid/PyramidHNSW/build/deps/faiss/faiss/CMakeFiles/faiss.dir/DependInfo.cmake"
   )
 
 # Fortran module output directory.

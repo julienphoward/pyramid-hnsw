@@ -1,3 +1,1 @@
-C:\msys64\mingw64\bin\cmake.exe -E rm -f CMakeFiles\pyramid_search.dir/objects.a
-C:\msys64\mingw64\bin\ar.exe qc CMakeFiles\pyramid_search.dir/objects.a @CMakeFiles\pyramid_search.dir\objects1.rsp
-C:\msys64\mingw64\bin\c++.exe -IC:/msys64/mingw64/include -fopenmp -fpermissive -Wno-attributes -Wl,--whole-archive CMakeFiles\pyramid_search.dir/objects.a -Wl,--no-whole-archive -o pyramid_search.exe -Wl,--out-implib,libpyramid_search.dll.a -Wl,--major-image-version,0,--minor-image-version,0 @CMakeFiles\pyramid_search.dir\linkLibs.rsp
+/usr/bin/c++ -O3 -DNDEBUG CMakeFiles/pyramid_search.dir/src/main.cpp.o -o pyramid_search  deps/faiss/faiss/libfaiss.a /usr/lib/gcc/x86_64-linux-gnu/11/libgomp.so /usr/lib/x86_64-linux-gnu/libpthread.a /usr/lib/x86_64-linux-gnu/libopenblas.so -lm -ldl 

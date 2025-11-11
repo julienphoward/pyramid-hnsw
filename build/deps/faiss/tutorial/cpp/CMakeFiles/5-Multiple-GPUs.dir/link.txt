@@ -1,3 +1,1 @@
-C:\msys64\mingw64\bin\cmake.exe -E rm -f CMakeFiles\5-Multiple-GPUs.dir/objects.a
-C:\msys64\mingw64\bin\ar.exe qc CMakeFiles\5-Multiple-GPUs.dir/objects.a @CMakeFiles\5-Multiple-GPUs.dir\objects1.rsp
-C:\msys64\mingw64\bin\c++.exe -IC:/msys64/mingw64/include -fopenmp -fpermissive -Wno-attributes -Wl,--whole-archive CMakeFiles\5-Multiple-GPUs.dir/objects.a -Wl,--no-whole-archive -o 5-Multiple-GPUs.exe -Wl,--out-implib,lib5-Multiple-GPUs.dll.a -Wl,--major-image-version,0,--minor-image-version,0 @CMakeFiles\5-Multiple-GPUs.dir\linkLibs.rsp
+/usr/bin/c++ -O3 -DNDEBUG "CMakeFiles/5-Multiple-GPUs.dir/5-Multiple-GPUs.cpp.o" -o 5-Multiple-GPUs  ../../faiss/libfaiss.a /usr/lib/gcc/x86_64-linux-gnu/11/libgomp.so /usr/lib/x86_64-linux-gnu/libpthread.a /usr/lib/x86_64-linux-gnu/libopenblas.so -lm -ldl 

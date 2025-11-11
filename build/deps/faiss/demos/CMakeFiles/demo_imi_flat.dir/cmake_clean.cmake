@@ -1,10 +1,8 @@
 file(REMOVE_RECURSE
-  "CMakeFiles/demo_imi_flat.dir/demo_imi_flat.cpp.obj"
-  "CMakeFiles/demo_imi_flat.dir/demo_imi_flat.cpp.obj.d"
-  "demo_imi_flat.exe"
-  "demo_imi_flat.exe.manifest"
+  "CMakeFiles/demo_imi_flat.dir/demo_imi_flat.cpp.o"
+  "CMakeFiles/demo_imi_flat.dir/demo_imi_flat.cpp.o.d"
+  "demo_imi_flat"
   "demo_imi_flat.pdb"
-  "libdemo_imi_flat.dll.a"
 )
 
 # Per-language clean rules from dependency scanning.

@@ -1,3 +1,0 @@
-C:\msys64\mingw64\bin\cmake.exe -E rm -f CMakeFiles\6-HNSW.dir/objects.a
-C:\msys64\mingw64\bin\ar.exe qc CMakeFiles\6-HNSW.dir/objects.a @CMakeFiles\6-HNSW.dir\objects1.rsp
-C:\msys64\mingw64\bin\c++.exe -IC:/msys64/mingw64/include -fopenmp -fpermissive -Wno-attributes -Wl,--whole-archive CMakeFiles\6-HNSW.dir/objects.a -Wl,--no-whole-archive -o 6-HNSW.exe -Wl,--out-implib,lib6-HNSW.dll.a -Wl,--major-image-version,0,--minor-image-version,0 @CMakeFiles\6-HNSW.dir\linkLibs.rsp

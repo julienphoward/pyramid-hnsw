@@ -1,10 +1,8 @@
 file(REMOVE_RECURSE
-  "CMakeFiles/demo_weighted_kmeans.dir/demo_weighted_kmeans.cpp.obj"
-  "CMakeFiles/demo_weighted_kmeans.dir/demo_weighted_kmeans.cpp.obj.d"
-  "demo_weighted_kmeans.exe"
-  "demo_weighted_kmeans.exe.manifest"
+  "CMakeFiles/demo_weighted_kmeans.dir/demo_weighted_kmeans.cpp.o"
+  "CMakeFiles/demo_weighted_kmeans.dir/demo_weighted_kmeans.cpp.o.d"
+  "demo_weighted_kmeans"
   "demo_weighted_kmeans.pdb"
-  "libdemo_weighted_kmeans.dll.a"
 )
 
 # Per-language clean rules from dependency scanning.

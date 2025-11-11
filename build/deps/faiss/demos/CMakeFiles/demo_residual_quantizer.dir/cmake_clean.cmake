@@ -1,10 +1,8 @@
 file(REMOVE_RECURSE
-  "CMakeFiles/demo_residual_quantizer.dir/demo_residual_quantizer.cpp.obj"
-  "CMakeFiles/demo_residual_quantizer.dir/demo_residual_quantizer.cpp.obj.d"
-  "demo_residual_quantizer.exe"
-  "demo_residual_quantizer.exe.manifest"
+  "CMakeFiles/demo_residual_quantizer.dir/demo_residual_quantizer.cpp.o"
+  "CMakeFiles/demo_residual_quantizer.dir/demo_residual_quantizer.cpp.o.d"
+  "demo_residual_quantizer"
   "demo_residual_quantizer.pdb"
-  "libdemo_residual_quantizer.dll.a"
 )
 
 # Per-language clean rules from dependency scanning.

@@ -1,10 +1,8 @@
 file(REMOVE_RECURSE
-  "2-IVFFlat.exe"
-  "2-IVFFlat.exe.manifest"
+  "2-IVFFlat"
   "2-IVFFlat.pdb"
-  "CMakeFiles/2-IVFFlat.dir/2-IVFFlat.cpp.obj"
-  "CMakeFiles/2-IVFFlat.dir/2-IVFFlat.cpp.obj.d"
-  "lib2-IVFFlat.dll.a"
+  "CMakeFiles/2-IVFFlat.dir/2-IVFFlat.cpp.o"
+  "CMakeFiles/2-IVFFlat.dir/2-IVFFlat.cpp.o.d"
 )
 
 # Per-language clean rules from dependency scanning.

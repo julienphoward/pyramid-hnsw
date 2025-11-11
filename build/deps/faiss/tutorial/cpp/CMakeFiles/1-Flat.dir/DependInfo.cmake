@@ -8,15 +8,12 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
-  "C:/Apps/Ccode/faissq/PyramidHNSW/deps/faiss/tutorial/cpp/1-Flat.cpp" "deps/faiss/tutorial/cpp/CMakeFiles/1-Flat.dir/1-Flat.cpp.obj" "gcc" "deps/faiss/tutorial/cpp/CMakeFiles/1-Flat.dir/1-Flat.cpp.obj.d"
+  "/home/julien/pyramid/PyramidHNSW/deps/faiss/tutorial/cpp/1-Flat.cpp" "deps/faiss/tutorial/cpp/CMakeFiles/1-Flat.dir/1-Flat.cpp.o" "gcc" "deps/faiss/tutorial/cpp/CMakeFiles/1-Flat.dir/1-Flat.cpp.o.d"
   )
 
-# Targets to which this target links which contain Fortran sources.
-set(CMAKE_Fortran_TARGET_LINKED_INFO_FILES
-  )
-
-# Targets to which this target links which contain Fortran sources.
-set(CMAKE_Fortran_TARGET_FORWARD_LINKED_INFO_FILES
+# Targets to which this target links.
+set(CMAKE_TARGET_LINKED_INFO_FILES
+  "/home/julien/pyramid/PyramidHNSW/build/deps/faiss/faiss/CMakeFiles/faiss.dir/DependInfo.cmake"
   )
 
 # Fortran module output directory.

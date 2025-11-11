@@ -1,3 +1,1 @@
-C:\msys64\mingw64\bin\cmake.exe -E rm -f CMakeFiles\3-IVFPQ.dir/objects.a
-C:\msys64\mingw64\bin\ar.exe qc CMakeFiles\3-IVFPQ.dir/objects.a @CMakeFiles\3-IVFPQ.dir\objects1.rsp
-C:\msys64\mingw64\bin\c++.exe -IC:/msys64/mingw64/include -fopenmp -fpermissive -Wno-attributes -Wl,--whole-archive CMakeFiles\3-IVFPQ.dir/objects.a -Wl,--no-whole-archive -o 3-IVFPQ.exe -Wl,--out-implib,lib3-IVFPQ.dll.a -Wl,--major-image-version,0,--minor-image-version,0 @CMakeFiles\3-IVFPQ.dir\linkLibs.rsp
+/usr/bin/c++ -O3 -DNDEBUG "CMakeFiles/3-IVFPQ.dir/3-IVFPQ.cpp.o" -o 3-IVFPQ  ../../faiss/libfaiss.a /usr/lib/gcc/x86_64-linux-gnu/11/libgomp.so /usr/lib/x86_64-linux-gnu/libpthread.a /usr/lib/x86_64-linux-gnu/libopenblas.so -lm -ldl 

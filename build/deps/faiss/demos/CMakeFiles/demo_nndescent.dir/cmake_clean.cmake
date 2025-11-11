@@ -1,10 +1,8 @@
 file(REMOVE_RECURSE
-  "CMakeFiles/demo_nndescent.dir/demo_nndescent.cpp.obj"
-  "CMakeFiles/demo_nndescent.dir/demo_nndescent.cpp.obj.d"
-  "demo_nndescent.exe"
-  "demo_nndescent.exe.manifest"
+  "CMakeFiles/demo_nndescent.dir/demo_nndescent.cpp.o"
+  "CMakeFiles/demo_nndescent.dir/demo_nndescent.cpp.o.d"
+  "demo_nndescent"
   "demo_nndescent.pdb"
-  "libdemo_nndescent.dll.a"
 )
 
 # Per-language clean rules from dependency scanning.

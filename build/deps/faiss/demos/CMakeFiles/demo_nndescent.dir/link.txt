@@ -1,3 +1,1 @@
-C:\msys64\mingw64\bin\cmake.exe -E rm -f CMakeFiles\demo_nndescent.dir/objects.a
-C:\msys64\mingw64\bin\ar.exe qc CMakeFiles\demo_nndescent.dir/objects.a @CMakeFiles\demo_nndescent.dir\objects1.rsp
-C:\msys64\mingw64\bin\c++.exe -IC:/msys64/mingw64/include -fopenmp -fpermissive -Wno-attributes -Wl,--whole-archive CMakeFiles\demo_nndescent.dir/objects.a -Wl,--no-whole-archive -o demo_nndescent.exe -Wl,--out-implib,libdemo_nndescent.dll.a -Wl,--major-image-version,0,--minor-image-version,0 @CMakeFiles\demo_nndescent.dir\linkLibs.rsp
+/usr/bin/c++ -O3 -DNDEBUG CMakeFiles/demo_nndescent.dir/demo_nndescent.cpp.o -o demo_nndescent  ../faiss/libfaiss.a /usr/lib/gcc/x86_64-linux-gnu/11/libgomp.so /usr/lib/x86_64-linux-gnu/libpthread.a /usr/lib/x86_64-linux-gnu/libopenblas.so -lm -ldl 

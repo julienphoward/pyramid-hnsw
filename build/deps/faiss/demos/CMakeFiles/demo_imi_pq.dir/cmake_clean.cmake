@@ -1,10 +1,8 @@
 file(REMOVE_RECURSE
-  "CMakeFiles/demo_imi_pq.dir/demo_imi_pq.cpp.obj"
-  "CMakeFiles/demo_imi_pq.dir/demo_imi_pq.cpp.obj.d"
-  "demo_imi_pq.exe"
-  "demo_imi_pq.exe.manifest"
+  "CMakeFiles/demo_imi_pq.dir/demo_imi_pq.cpp.o"
+  "CMakeFiles/demo_imi_pq.dir/demo_imi_pq.cpp.o.d"
+  "demo_imi_pq"
   "demo_imi_pq.pdb"
-  "libdemo_imi_pq.dll.a"
 )
 
 # Per-language clean rules from dependency scanning.
