@@ -1,0 +1,10 @@
+# datasets
+data/
+datasets/
+*.fvecs
+*.ivecs
+*.tar.gz
+*.zip
+*.parquet
+*.npy
+*.npz
