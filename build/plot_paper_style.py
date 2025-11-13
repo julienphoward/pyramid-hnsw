@@ -17,9 +17,9 @@ for _, r in best_per_bk.iterrows():
     plt.annotate(f"BK={int(r['BRANCH_K'])}",
                  (r[R], r[Q]),
                  xytext=(3,3), textcoords="offset points", fontsize=7)
-plt.xlabel("Recall@10")
+plt.xlabel("Recall@1")
 plt.ylabel("Throughput (QPS)")
-plt.title("Throughput vs Recall@10 (best ef per BRANCH_K)")
+plt.title("Throughput vs Recall@1 (best ef per BRANCH_K)")
 plt.grid(True, linestyle="--", alpha=0.5)
 plt.legend()
 plt.tight_layout()
@@ -42,9 +42,9 @@ for i, (ri, qi) in enumerate(pts):
 front = pd.DataFrame(keep, columns=[R, Q]).sort_values(R)
 plt.figure(figsize=(6,4), dpi=150)
 plt.plot(front[R], front[Q], "-o", label="Pyramid (Pareto frontier)")
-plt.xlabel("Recall@10")
+plt.xlabel("Recall@1")
 plt.ylabel("Throughput (QPS)")
-plt.title("Throughput vs Recall@10 (Pareto Frontier)")
+plt.title("Throughput vs Recall@1 (Pareto Frontier)")
 plt.grid(True, linestyle="--", alpha=0.5)
 plt.legend()
 plt.tight_layout()
